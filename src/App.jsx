@@ -171,7 +171,7 @@ const [memoryUsed, setMemoryUsed] =
     try {
 
       const response = await fetch(
-        "http://127.0.0.1:8000/analyze",
+        "https://ecocode-backend-03jn.onrender.com/analyze",
         {
           method: "POST",
 
@@ -270,9 +270,15 @@ const runCode = async () => {
   setMemoryUsed(null);
   setOutput("");
   setTerminalInput("");
+  const backendHost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+      ? "127.0.0.1:8000"
+      : "ecocode-backend-03jn.onrender.com";
+
   const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-  const socket = new WebSocket(`${protocol}://127.0.0.1:8000/ws/run`);
-  terminalSocket.current = socket;
+
+const socket = new WebSocket(`${protocol}://${backendHost}/ws/run`);  terminalSocket.current = socket;
   socket.onopen = () => {
     socket.send(JSON.stringify({ code, language, input }));
   };
