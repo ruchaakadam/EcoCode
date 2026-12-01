@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local backups
+*-backup.*
+*-before-*.*
+*-before-batch*.*
+main-backup.py
+main-before-interactive.py
+
+# OS files
+.DS_Store
+
+# EcoCode backend backup files
+backend/main-backup.py
+backend/main-before-interactive.py
+backend/.DS_Store
