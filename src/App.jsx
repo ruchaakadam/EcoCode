@@ -171,8 +171,8 @@ const [memoryUsed, setMemoryUsed] =
     try {
 
       const response = await fetch(
-        "https://ecocode-backend-03jn.onrender.com/analyze","https://ecocode-backend-o3jn.onrender.com/analyze",
-        {
+  "https://ecocode-backend-o3jn.onrender.com/analyze",
+  {
           method: "POST",
 
           headers: {
