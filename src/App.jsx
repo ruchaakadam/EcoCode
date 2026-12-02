@@ -269,19 +269,16 @@ const runCode = async () => {
   setExecutionTime(null);
   setMemoryUsed(null);
   setOutput("");
-  setTerminalInput("");
-  const backendHost =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-      ? "127.0.0.1:8000"
-      : "ecocode-backend-03jn.onrender.com";
-
+  setTerminalInput(""); 
   const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+  const backendHost =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "127.0.0.1:8000"
+    : "ecocode-backend-03jn.onrender.com";
 
-const socket = new WebSocket(`${protocol}://${backendHost}/ws/run`);  terminalSocket.current = socket;
-  socket.onopen = () => {
-    socket.send(JSON.stringify({ code, language, input }));
-  };
+const socket = new WebSocket(`${protocol}://${backendHost}/ws/run`);
+
   socket.onmessage = (event) => {
     const data = JSON.parse(event.data);
     if (data.type === "output") setOutput((previous) => previous + data.text);
